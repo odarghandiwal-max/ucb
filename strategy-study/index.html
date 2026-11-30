@@ -78,6 +78,7 @@ function metrics(){
 function topicLink(i,parent){const id=category(i);const n=guide.find(item=>item.id===id);add('a','Review notes · '+n.title,parent).href='#note/'+id}
 function reference(d,p,parent,label){add('a',label||docs[d][0]+' · slide '+p,parent).href='#slide/'+d+'/'+p}
 const hints=[["What happened to the firm's old sales when it launched a cheaper plan?","Trace where the basic plan's customer came from."],["How strongly does demand for B react to a change in A's price?","Write the percentage quantity change above the percentage price change."],["How much value disappears when B leaves?","Compare what the entire group can produce with and without B."],["Which customers live closer to the left shop?","Mark the point halfway between the two shops on a line from zero to one."],["What would make both firms willing to stick with their choices?","Hold one firm's action fixed and ask whether the other could improve by switching."],["What would make the incumbent actually want to fight after entry?","Consider which choice changes its future payoff from fighting."],["Who gets the extra dollars after the price rises?","Write buyer surplus and unit margin at both prices, then add them."],["Which price gives the seller the largest total profit?","At each price, count the buyers and multiply by the margin per watch."],["Which watch gives this buyer more value after paying its price?","For each watch, subtract price from willingness to pay. Compare both results with zero."],["How sensitive is bus ridership to the train fare?","Put the change in bus trips on top and the change in train fare below."],["Who is in a strong negotiating position when specialists are scarce?","Identify what the hospital needs to buy and who provides it."],["If the airline uses one more gallon, how much extra cash does it spend?","Compare the bill for 100 gallons with the bill for 101. Subtract the same hedge payment from both."],["What does the change in venture value tell you about B?","Subtract the value A and C can create alone from the three-firm value."],["How much business does the retailer really lose when one product disappears?","Start with the lost contribution and subtract what shoppers generate on replacement products."],["If you are the supplier paying the entire investment cost, is your share enough to cover it?","Find half of $60, subtract the $40 you pay, and compare with earning zero if you decline."],["Where does a customer switch from preferring A to preferring B?","Average the two locations. Measure the interval from zero to that midpoint."],["Is one period of extra sales enough to pay for the move?","Multiply extra units by margin, then deduct the one-time cost."],["Which houses will the algorithm actually end up buying?","Think about whether owners accept estimates that are too high and too low equally often."],["At which pair of opening times would neither shop want to switch alone?","Test each retailer’s incentive while keeping its rival's time fixed."],["How much must a firm care about future profits to resist cheating now?","Set the immediate gain equal to the discounted stream of future losses: 25δ/(1−δ)."],["When the generic changes price, which direction does the brand want to move?","Draw an arrow for each firm's price change. Compare the directions."],["Would the buyer gain by walking away after paying the penalty?","Compare the better house’s net benefit with the deposit the buyer forfeits."],["What quantity pays Riverbend the most once Summit responds?","Match each quantity with its resulting profit, then locate the largest profit."],["Why might a shopper buy today if earlier buyers get refunds following a discount?","Think about what a future discount would cost the seller on past sales."],["How much value does this sale create for the buyer and seller together?","Start with what the bag is worth to the buyer and subtract the resources used to make it."],["Does launching the new tier raise overall profit after trade-downs and launch costs?","List new margin, lost margin and the fixed cost with their signs."],["How does the demand for filters respond when coffee gets more expensive?","Divide the signed quantity change by the signed price change. Interpret the sign."],["Who can negotiate better terms because the bakery needs specialized repairs?","Identify the scarce input and who controls access to it."],["Can A and B do better together by leaving the proposed deal?","Add their two proposed shares and compare that sum with their joint alternative."],["What makes the parts maker vulnerable once it has bought the tool?","Ask who else can use the tool and when the customer can bargain over the price."],["What fraction of customers lives on the right shop’s side of the boundary?","Find the midpoint first. Measure from that point to 1."],["Why might people stay on a chat service even after a rival copies its features?","Think about whom a user can reach on each platform."],["Can the proposed outcome hold if one firm would gain by switching?","Check the no-profitable-deviation condition for each firm separately."],["Is the immediate benefit of cheating larger than the future cost measured today?","Multiply next period's loss by the discount factor before comparing it with today's gain."],["Would the incumbent really follow through on the threat once the rival enters?","Compare its profit from fighting with its profit from accommodating entry."],["How much does the ability to commit improve the leader's payoff?","Pick the better commitment payoff first, then compare it with simultaneous play."]];
+const IDK = -1;
 function studyCard(i,section,mode,d,list){const [,,q,choices,right,why]=list[i];const record=progress[i]||={};if(String(i)===d)section.open=true;const fold=add('details','',section),summary=add('summary',q,fold);
 fold.open=true;
 const box=add('article','',fold);const heading=summary;heading.id='question-'+i;if(mode==='practice'&&String(i)===d)requestAnimationFrame(()=>heading.scrollIntoView({block:'start'}));const guided=mode==='guided',session=progress.session;
@@ -91,9 +92,10 @@ function update(){
   feedback.replaceChildren();
   if(result?.last===undefined)return;
   fold.open=false;
-  summary.textContent=(result.last===right?'Correct':'Incorrect')+' · You chose '+ 'ABCD'[result.last]+' · Answer '+ 'ABCD'[right]+' · '+q;
+  const status=result.last===IDK?'IDK · Saved for review':(result.last===right?'Correct':'Incorrect')+' · You chose '+'ABCD'[result.last];
+  summary.textContent=status+' · Answer '+ 'ABCD'[right]+' · '+q;
   const letters='ABCD';
-  add('strong',(result.last===right?'Correct. ':'Incorrect. ')+'You chose '+letters[result.last]+'. Correct answer: '+letters[right]+'.',feedback);
+  add('strong',status+'. Correct answer: '+letters[right]+'.',feedback);
   let wrongIndex=0;
   choices.split('|').forEach((choice,j)=>{
     const line=add('p','',feedback);
@@ -110,18 +112,19 @@ check.className='check';
 check.disabled=true;
 let picked=result?.last;
 const guessLabel=document.createElement('label'),guess=add('input','',guessLabel);
-guess.type='checkbox';guess.style.width='auto';guess.checked=!!result?.guessed;guess.disabled=guided&&!!result;
+guess.type='checkbox';guess.style.width='auto';guess.checked=!!result?.guessed;guess.disabled=picked===IDK||(guided&&!!result);
 guessLabel.append(' I guessed');
-choices.split('|').forEach((choice,j)=>{
+[...choices.split('|'),'I don’t know'].forEach((choice,index)=>{
+  const j=index===4?IDK:index;
   const row=add('label','',group);
   row.className='option';
   const radio=add('input','',row);
   radio.type='radio';
   radio.name='answer-'+i;
   radio.checked=j===picked;radio.disabled=guided&&!!result;
-  add('span',String.fromCharCode(65+j),row).className='circle';
+  add('span',j===IDK?'IDK':String.fromCharCode(65+j),row).className='circle';
   add('span',choice,row);
-  radio.onchange=()=>{picked=j;check.disabled=false;feedback.textContent=''};
+  radio.onchange=()=>{picked=j;guess.disabled=j===IDK;if(guess.disabled)guess.checked=false;check.disabled=false;feedback.textContent=''};
 });
 check.onclick=()=>{
   record.last=picked;
