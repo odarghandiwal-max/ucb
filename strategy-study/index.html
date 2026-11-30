@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Strategy study portal</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#173932;font:17px/1.55 system-ui}header,main{max-width:850px;margin:auto;padding:24px}header{border-bottom:2px solid #a5813d}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(32px,6vw,56px);margin:.2em 0}a{color:#14604d}nav a{margin-right:16px}article,details{background:white;border:1px solid #d5d8cd;border-radius:8px;padding:16px;margin:10px 0}button,input,textarea{font:inherit;padding:8px;border:1px solid #93a399;border-radius:5px}button{cursor:pointer;background:#f4f8f4;display:block;margin:5px 0}summary{cursor:pointer}textarea,input{width:100%}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}details a{display:block}article{padding:clamp(16px,4vw,32px);margin:20px 0}article h3{line-height:1.4;margin:10px 0 20px}fieldset{border:0;padding:0;margin:0;min-width:0}.option{display:flex;align-items:center;gap:12px;border:1px solid #c3cec7;border-radius:8px;padding:10px 14px;margin:8px 0;cursor:pointer;position:relative}.option:hover{background:#f3f7f4}.option input{position:absolute;opacity:0;width:1px;height:1px}.circle{flex:0 0 34px;height:34px;border:1px solid #748f84;border-radius:50%;display:grid;place-items:center;font-weight:650}.option:has(:checked){background:#eaf3ec;border-color:#17644c}.option input:checked+.circle{background:#175b48;color:white}.option:has(:focus-visible){outline:3px solid #b17c20}.check{background:#173e34;color:white;padding:10px 20px;margin-top:16px}.check:disabled{background:#e5ebe6;color:#536459;cursor:default}textarea{display:block;margin-top:6px;min-height:84px}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{padding:6px 10px;margin:0;border-radius:6px}nav a[aria-current]{background:#173e34;color:white;text-decoration:none}</style><header>EWMBA 209 · Berkeley Haas<h1>Strategy study portal</h1><nav><a href="#notes">Course notes</a><a href="#practice">Practice</a><a href="#missed">Missed questions</a><a href="#focus">Focus</a></nav></header><main></main><script>
 const main=document.querySelector('main');
 const add=(tag,text,parent=main)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
-let docs,progress=JSON.parse(localStorage.getItem('strategy-study-v1')||'{}');
+let guide,docs,progress=JSON.parse(localStorage.getItem('strategy-study-v1')||'{}');
 function save(){localStorage.setItem('strategy-study-v1',JSON.stringify(progress))}
 const questions=[
 [0,17,'A premium customer switches to a cheaper basic plan after its launch. What explains the lost premium sale?','Supplier power|Cannibalization|Entry deterrence|Network effects',1,'The firm’s own new product took a sale from its existing product.'],
@@ -10,6 +10,7 @@ const questions=[
 [6,7,'Two shops charge equal prices at locations 0.2 and 0.6. Customers are uniformly distributed from 0 to 1 and choose the nearest shop. What share buys from the left shop?','20%|50%|60%|40%',3,'The midpoint is 0.4. Customers to its left make up 40% of the market.'],
 [8,20,'Which condition identifies a Nash equilibrium?','Combined profit is highest|Each firm chooses a best response to the other|Both choose the same action|Both earn equal profit',1,'Neither can gain by changing its action alone.'],
 [11,13,'An incumbent threatens a price war after entry, but accommodating entry would earn more. What could make fighting credible?','Repeat the threat|Announce a target price|Invest in capacity that makes fighting profitable after entry|Ask buyers to wait',2,'Capacity can change the incumbent’s incentives once entry occurs.']];
+function topicLink(i,parent){const id=['1b','2a','3a','4a','5a','6a'][i];const n=guide.find(item=>item.id===id);add('a','Review notes · '+n.title,parent).href='#note/'+id}
 function reference(d,p,parent,label){add('a',label||docs[d][0]+' · slide '+p,parent).href='#slide/'+d+'/'+p}
 function render(){main.replaceChildren();if(!docs){add('h2','Unlock course notes');const input=add('input','');input.placeholder='Enter your study key';input.setAttribute('aria-label','Study key');add('button','Unlock').onclick=()=>unlock(input.value.trim());return}
 let [mode,d,p]=location.hash.slice(1).split('/');document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(mode==='slide'?'notes':mode))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(mode==='slide'&&docs[d]?.[1]?.[p-1]!==undefined){add('h2',docs[d][0]+' · slide '+p);add('pre',docs[d][1][p-1].trim()||'Visual slide without extracted text.');return}
@@ -29,7 +30,7 @@ if(mode==='focus'){
     add('p',row.attempts?Math.round(row.rate*100)+'% missed · '+row.wrong+' of '+row.attempts+' checked answers':'No attempts tracked yet',box);
     if(row.earlier)add('p','Earlier misses: '+row.earlier,box);
     const [doc,page]=questions[row.i];
-    reference(doc,page,box,'Review the notes');
+    topicLink(row.i,box);
     add('span',' · ',box);
     add('a','Practice this topic',box).href='#practice/'+row.i;
   }
@@ -62,7 +63,42 @@ check.onclick=()=>{
   check.disabled=true;
   update();
 };
-box.append(check,feedback);update();reference(d,p,box);const label=add('p','',box),work=add('textarea','',add('label','Show your work',label));work.value=record.work||'';work.oninput=()=>{record.work=work.value;save()}});if(!count)add('p','Questions you miss in practice will appear here.');return}
-add('h2','Course notes');let input=add('input','');input.placeholder='Search slide text or titles';input.setAttribute('aria-label',input.placeholder);let result=add('section','');function search(){result.replaceChildren();let term=input.value.toLowerCase().trim();docs.forEach(([title,pages],d)=>{let group;pages.forEach((s,j)=>{if(!(title+s).toLowerCase().includes(term))return;if(!group){group=add('details','',result);group.open=!!term;add('summary',title,group)}reference(d,j+1,group,(j+1)+'. '+(s.trim().split('\n')[0].slice(0,85)||'Visual slide'))})});if(!result.childElementCount)add('p','No matching slides.',result)}input.oninput=search;search()}
-async function unlock(value){try{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);const packed=bytes(await(await fetch('notes.txt')).text());let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));docs=JSON.parse(await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text());sessionStorage.setItem('study-key',value);history.replaceState(null,'',location.pathname+(location.hash.startsWith('#key=')?'#practice':location.hash||'#practice'));render()}catch{render();add('p','Could not open the notes. Check the key and reload the page.')}}window.onhashchange=render;render();const key=location.hash.startsWith('#key=')?location.hash.slice(5):sessionStorage.getItem('study-key');if(key)unlock(key)
+box.append(check,feedback);update();topicLink(i,box);const label=add('p','',box),work=add('textarea','',add('label','Show your work',label));work.value=record.work||'';work.oninput=()=>{record.work=work.value;save()}});if(!count)add('p','Questions you miss in practice will appear here.');return}
+if(mode==='note'&&guide.some(n=>n.id===d)){
+  const n=guide.find(n=>n.id===d);
+  add('a','← All course notes').href='#notes';
+  add('small','Week '+d[0],main).style.display='block';
+  add('h2',n.title);
+  const article=add('article','');
+  n.body.forEach(line=>{
+    const p=add('p','',article);
+    for(const part of line.split(/(\*\*.*?\*\*)/g)){
+      if(part.startsWith('**'))add('strong',part.slice(2,-2),p);
+      else p.append(document.createTextNode(part));
+    }
+  });
+  const qIndex=['1b','2a','3a','4a','5a','6a'].indexOf(d);
+  if(qIndex>=0){const [doc,page]=questions[qIndex];add('p','Related slide',article);reference(doc,page,article);add('a','Practice this topic').href='#practice/'+qIndex}
+  return;
+}
+if(mode!=='slides'){
+  add('h2','Course notes');
+  const input=add('input','');
+  input.placeholder='Find a topic or search the notes';input.setAttribute('aria-label',input.placeholder);
+  const results=add('section','');
+  function filterNotes(){
+    results.replaceChildren();
+    const term=input.value.trim().toLowerCase();
+    for(let week=1;week<=6;week++){
+      const matches=guide.filter(n=>Number(n.id[0])===week&&(n.title+' '+n.body.join(' ')).toLowerCase().includes(term));
+      if(!matches.length)continue;
+      const box=add('article','',results);add('h3','Week '+week,box);
+      matches.forEach(n=>{const a=add('a',n.title,box);a.href='#note/'+n.id;a.style.display='block';a.style.padding='5px 0'});
+    }
+    if(!results.children.length)add('p','No topics match your search.',results);
+  }
+  input.oninput=filterNotes;filterNotes();add('a','Browse original slide text').href='#slides';return;
+}
+add('h2','Original slide text');let input=add('input','');input.placeholder='Search slide text or titles';input.setAttribute('aria-label',input.placeholder);let result=add('section','');function search(){result.replaceChildren();let term=input.value.toLowerCase().trim();docs.forEach(([title,pages],d)=>{let group;pages.forEach((s,j)=>{if(!(title+s).toLowerCase().includes(term))return;if(!group){group=add('details','',result);group.open=!!term;add('summary',title,group)}reference(d,j+1,group,(j+1)+'. '+(s.trim().split('\n')[0].slice(0,85)||'Visual slide'))})});if(!result.childElementCount)add('p','No matching slides.',result)}input.oninput=search;search()}
+async function unlock(value){try{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);async function readNotes(file){const response=await fetch(file);if(!response.ok)throw Error('Missing notes');const packed=bytes(await response.text());let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));return JSON.parse(await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text())} [docs,guide]=await Promise.all([readNotes('notes.txt'),readNotes('guide.txt')]);sessionStorage.setItem('study-key',value);history.replaceState(null,'',location.pathname+(location.hash.startsWith('#key=')?'#practice':location.hash||'#practice'));render()}catch{render();add('p','Could not open the notes. Check the key and reload the page.')}}window.onhashchange=render;render();const key=location.hash.startsWith('#key=')?location.hash.slice(5):sessionStorage.getItem('study-key');if(key)unlock(key)
 </script></html>
