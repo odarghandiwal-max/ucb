@@ -255,6 +255,24 @@ if(['practice','missed'].includes(mode)){
    if(!total)add('p','Questions you miss or guess will appear here.');
    return;
  }
+ const review=add('article','');
+ add('h3','What to review before your next round',review);
+ const latest=Object.assign({},...(progress.rounds||[]).map(round=>round.records));
+ for(const [id,record] of Object.entries(roundRecords()))if(record.last!==undefined)latest[id]=record;
+ const topics=sections().map(note=>{
+   const seen=idsFor(note.id).filter(i=>latest[i]?.last!==undefined);
+   const weak=seen.filter(i=>!scored(latest[i],list[i][4]));
+   return {note,seen,weak};
+ }).filter(row=>row.weak.length).sort((a,b)=>b.weak.length-a.weak.length||b.weak.length/b.seen.length-a.weak.length/a.seen.length);
+ if(topics.length){
+   add('p','Based on your latest answer to each question across rounds. Wrong answers, guesses and IDK count toward review.',review);
+   const ordered=add('ol','',review);
+   for(const {note,seen,weak} of topics.slice(0,3)){
+     const item=add('li','',ordered);
+     add('a','Week '+note.id[0]+' · '+note.title,item).href='#note/'+note.id;
+     add('span',' — '+weak.length+' of '+seen.length+' answered questions need review.',item);
+   }
+ }else add('p',Object.values(latest).some(r=>r.last!==undefined)?'Your latest checked answers are all correct without guessing.':'Check a practice answer to get a recommendation.',review);
  const history=add('details','');history.id='practice-history';
  add('summary','Round '+((progress.rounds||[]).length+1)+' · Progress and reset',history);roundHistory(history);
  const order=sections().flatMap(n=>idsFor(n.id)).filter(i=>mode==='practice'||progress[i]?.misses);
