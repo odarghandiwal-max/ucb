@@ -1,7 +1,7 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Strategy study portal</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#173932;font:17px/1.55 system-ui}header,main{max-width:850px;margin:auto;padding:24px}header{border-bottom:2px solid #a5813d}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(32px,6vw,56px);margin:.2em 0}a{color:#14604d}nav a{margin-right:16px}article,details{background:white;border:1px solid #d5d8cd;border-radius:8px;padding:16px;margin:10px 0}button,input,textarea{font:inherit;padding:8px;border:1px solid #93a399;border-radius:5px}button{cursor:pointer;background:#f4f8f4;display:block;margin:5px 0}summary{cursor:pointer}textarea,input{width:100%}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}details a{display:block}article{padding:clamp(16px,4vw,32px);margin:20px 0}article h3{line-height:1.4;margin:10px 0 20px}fieldset{border:0;padding:0;margin:0;min-width:0}.option{display:flex;align-items:center;gap:12px;border:1px solid #c3cec7;border-radius:8px;padding:10px 14px;margin:8px 0;cursor:pointer;position:relative}.option:hover{background:#f3f7f4}.option input{position:absolute;opacity:0;width:1px;height:1px}.circle{flex:0 0 34px;height:34px;border:1px solid #748f84;border-radius:50%;display:grid;place-items:center;font-weight:650}.option:has(:checked){background:#eaf3ec;border-color:#17644c}.option input:checked+.circle{background:#175b48;color:white}.option:has(:focus-visible){outline:3px solid #b17c20}.check{background:#173e34;color:white;padding:10px 20px;margin-top:16px}.check:disabled{background:#e5ebe6;color:#536459;cursor:default}textarea{display:block;margin-top:6px;min-height:84px}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{padding:6px 10px;margin:0;border-radius:6px}nav a[aria-current]{background:#173e34;color:white;text-decoration:none}</style><header>EWMBA 209 · Berkeley Haas<h1>Strategy study portal</h1><nav><a href="#notes">Course notes</a><a href="#practice">Practice</a><a href="#missed">Missed questions</a><a href="#focus">Focus</a></nav></header><main></main><script>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Strategy study portal</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#173932;font:17px/1.55 system-ui}header,main{max-width:850px;margin:auto;padding:24px}header{border-bottom:2px solid #a5813d}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(32px,6vw,56px);margin:.2em 0}a{color:#14604d}nav a{margin-right:16px}article,details{background:white;border:1px solid #d5d8cd;border-radius:8px;padding:16px;margin:10px 0}button,input,textarea{font:inherit;padding:8px;border:1px solid #93a399;border-radius:5px}button{cursor:pointer;background:#f4f8f4;display:block;margin:5px 0}summary{cursor:pointer}textarea,input{width:100%}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}details a{display:block}article{padding:clamp(16px,4vw,32px);margin:20px 0}article h3{line-height:1.4;margin:10px 0 20px}fieldset{border:0;padding:0;margin:0;min-width:0}.option{display:flex;align-items:center;gap:12px;border:1px solid #c3cec7;border-radius:8px;padding:10px 14px;margin:8px 0;cursor:pointer;position:relative}.option:hover{background:#f3f7f4}.option input{position:absolute;opacity:0;width:1px;height:1px}.circle{flex:0 0 34px;height:34px;border:1px solid #748f84;border-radius:50%;display:grid;place-items:center;font-weight:650}.option:has(:checked){background:#eaf3ec;border-color:#17644c}.option input:checked+.circle{background:#175b48;color:white}.option:has(:focus-visible){outline:3px solid #b17c20}.check{background:#173e34;color:white;padding:10px 20px;margin-top:16px}.check:disabled{background:#e5ebe6;color:#536459;cursor:default}textarea{display:block;margin-top:6px;min-height:84px}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{padding:6px 10px;margin:0;border-radius:6px}nav a[aria-current]{background:#173e34;color:white;text-decoration:none}select{font:inherit;padding:7px;border-radius:6px;color:#173e34;border:1px solid #82988c;background:white}summary{padding:5px}details article{margin:12px 0}details>article{background:#fbfcf9}</style><header>EWMBA 209 · Berkeley Haas<h1>Strategy study portal</h1><nav><a href="#notes">Course notes</a><a href="#practice">Practice</a><a href="#missed">Missed questions</a><a href="#definitions">Definitions</a><a href="#metrics">Metrics</a><a href="#focus">Focus</a></nav></header><main></main><script>
 const main=document.querySelector('main');
 const add=(tag,text,parent=main)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
-let guide,docs,progress=JSON.parse(localStorage.getItem('strategy-study-v1')||'{}');
+let bank,guide,docs,progress=JSON.parse(localStorage.getItem('strategy-study-v1')||'{}');
 function save(){localStorage.setItem('strategy-study-v1',JSON.stringify(progress))}
 const questions=[
 [0,17,'A premium customer switches to a cheaper basic plan after its launch. What explains the lost premium sale?','Supplier power|Cannibalization|Entry deterrence|Network effects',1,'The firm’s own new product took a sale from its existing product.'],
@@ -10,33 +10,67 @@ const questions=[
 [6,7,'Two shops charge equal prices at locations 0.2 and 0.6. Customers are uniformly distributed from 0 to 1 and choose the nearest shop. What share buys from the left shop?','20%|50%|60%|40%',3,'The midpoint is 0.4. Customers to its left make up 40% of the market.'],
 [8,20,'Which condition identifies a Nash equilibrium?','Combined profit is highest|Each firm chooses a best response to the other|Both choose the same action|Both earn equal profit',1,'Neither can gain by changing its action alone.'],
 [11,13,'An incumbent threatens a price war after entry, but accommodating entry would earn more. What could make fighting credible?','Repeat the threat|Announce a target price|Invest in capacity that makes fighting profitable after entry|Ask buyers to wait',2,'Capacity can change the incumbent’s incentives once entry occurs.']];
-function topicLink(i,parent){const id=['1b','2a','3a','4a','5a','6a'][i];const n=guide.find(item=>item.id===id);add('a','Review notes · '+n.title,parent).href='#note/'+id}
+const originalIds=['1b','2a','3a','4a','5a','6a'];
+function category(i){return i<6?originalIds[i]:bank.bank[i-6][0]}
+function allQuestions(){return questions.concat(bank.bank.map(([id,q,opts,right,why])=>[undefined,undefined,q,opts.join('|'),right,why]))}
+function sections(){return guide.filter(n=>/^\d[ab]$/.test(n.id))}
+function idsFor(id){return allQuestions().map((_,i)=>i).filter(i=>category(i)===id)}
+function stats(ids){
+  return ids.reduce((s,i)=>{const r=progress[i]||{};s.attempts+=r.attempts||0;s.wrong+=r.trackedWrong||0;s.missed+=r.misses?1:0;s.answered+=r.last===undefined?0:1;return s},{attempts:0,wrong:0,missed:0,answered:0})
+}
+function confidence(term){return progress.ratings?.[term]||0}
+function grouped(parent,items,draw){
+ for(let w=1;w<=6;w++){
+  const categories=sections().filter(n=>Number(n.id[0])===w&&items(n.id).length);
+  if(!categories.length)continue;
+  add('h3','Week '+w,parent);
+  categories.forEach(n=>{const entries=items(n.id),section=add('details','',parent);add('summary',n.title+' ('+entries.length+')',section);entries.forEach(item=>draw(item,section))});
+ }
+}
+function definitions(){
+ add('h2','Definitions');const filter=add('select','');filter.setAttribute('aria-label','Filter definitions');
+ for(const label of ['All terms','Unrated','Unclear · 10–30%','Developing · 40–70%','Understood · 80–100%'])add('option',label,filter);
+ const results=add('section','');
+ function show(){results.replaceChildren();grouped(results,id=>bank.defs.filter(([c,t])=>{const v=confidence(t);return c===id&&[true,!v,v>0&&v<=30,v>=40&&v<=70,v>=80][filter.selectedIndex]}),([id,t,meaning,example],section)=>{
+  const card=add('article','',section);add('h3',t,card);add('p',meaning,card);
+  const detail=add('details','',card);add('summary','Explain more',detail);add('p',example,detail);add('a','Read the course notes',detail).href='#note/'+id;
+  const label=add('label','My understanding ',card),sel=add('select','',label);
+  add('option','Unrated',sel).value='0';
+  for(let v=10;v<=100;v+=10)add('option',v+'% · '+(v<=30?'Unclear':v<=70?'Developing':'Understood'),sel).value=v;
+  sel.value=confidence(t);sel.onchange=()=>{(progress.ratings||={})[t]=Number(sel.value);save();if(filter.selectedIndex)show()};
+ });if(!results.children.length)add('p','No terms in this group.',results)}
+ filter.onchange=show;show();
+}
+function metrics(){
+ add('h2','Study metrics');const total=stats(allQuestions().map((_,i)=>i)),values=bank.defs.map(d=>confidence(d[1])).filter(Boolean);
+ const box=add('article','');add('h3','Practice',box);add('p',total.answered+' of '+allQuestions().length+' questions answered · '+total.missed+' distinct questions missed',box);
+ add('p',total.attempts?Math.round(100*(total.attempts-total.wrong)/total.attempts)+'% accuracy · '+(total.attempts-total.wrong)+' correct of '+total.attempts+' tracked attempts':'Accuracy appears after your first tracked attempt.',box);
+ add('h3','Definitions',box);add('p',values.length+' of '+bank.defs.length+' terms rated'+(values.length?' · '+Math.round(values.reduce((a,b)=>a+b,0)/values.length)+'% average self-rated understanding':''),box);
+ for(let w=1;w<=6;w++){const box=add('article','');add('h3','Week '+w,box);sections().filter(n=>+n.id[0]===w).forEach(n=>{const ids=idsFor(n.id),s=stats(ids);add('strong',n.title,box);add('p',s.answered+'/'+ids.length+' answered · '+(s.attempts?s.wrong+' missed attempts out of '+s.attempts:'No tracked attempts'),box)})}
+}
+function topicLink(i,parent){const id=category(i);const n=guide.find(item=>item.id===id);add('a','Review notes · '+n.title,parent).href='#note/'+id}
 function reference(d,p,parent,label){add('a',label||docs[d][0]+' · slide '+p,parent).href='#slide/'+d+'/'+p}
 function render(){main.replaceChildren();if(!docs){add('h2','Unlock course notes');const input=add('input','');input.placeholder='Enter your study key';input.setAttribute('aria-label','Study key');add('button','Unlock').onclick=()=>unlock(input.value.trim());return}
 let [mode,d,p]=location.hash.slice(1).split('/');document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(mode==='slide'?'notes':mode))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(mode==='slide'&&docs[d]?.[1]?.[p-1]!==undefined){add('h2',docs[d][0]+' · slide '+p);add('pre',docs[d][1][p-1].trim()||'Visual slide without extracted text.');return}
-if(mode==='focus'){
+if(mode==='definitions'){definitions();return}if(mode==='metrics'){metrics();return}if(mode==='focus'){
   add('h2','Topics to focus on');
   add('p','Your miss rate is the share of checked answers you got wrong in this browser. A single attempt gives a rough estimate. Earlier misses are listed separately because the old portal did not count every attempt.');
-  const topics=['Product cannibalization','Cross-price elasticity','Added value','Hotelling market share','Nash equilibrium','Credible commitments'];
-  const rows=topics.map((topic,i)=>{
-    const entry=progress[i]||{};
-    const attempts=entry.attempts||0, wrong=entry.trackedWrong||0;
-    return {i,topic,attempts,wrong,rate:attempts?wrong/attempts:-1,earlier:(entry.misses||0)-wrong};
+  const rows=sections().map(n=>{const ids=idsFor(n.id),s=stats(ids);return {topic:n.title,i:ids[0],attempts:s.attempts,wrong:s.wrong,rate:s.attempts?s.wrong/s.attempts:-1,earlier:ids.reduce((sum,i)=>sum+(progress[i]?.misses||0)-(progress[i]?.trackedWrong||0),0)}
   }).sort((a,b)=>b.rate-a.rate||b.earlier-a.earlier||b.attempts-a.attempts);
   for(const row of rows){
     const box=add('article','');
-    add('small','Week '+(row.i+1),box);
+    add('small','Week '+category(row.i)[0],box);
     add('h3',row.topic,box);
     add('p',row.attempts?Math.round(row.rate*100)+'% missed · '+row.wrong+' of '+row.attempts+' checked answers':'No attempts tracked yet',box);
     if(row.earlier)add('p','Earlier misses: '+row.earlier,box);
-    const [doc,page]=questions[row.i];
+
     topicLink(row.i,box);
     add('span',' · ',box);
     add('a','Practice this topic',box).href='#practice/'+row.i;
   }
   return;
 }
-if(['practice','missed'].includes(mode)){add('h2',mode==='missed'?'Previously missed':'Practice by week');let count=0;questions.forEach(([d,p,q,choices,right,why],i)=>{const record=progress[i]||={};if(mode==='missed'&&!record.misses)return;count++;const box=add('article','');add('small','Week '+(i+1),box);const heading=add('h3',q,box);heading.id='question-'+i;if(mode==='practice'&&String(i)===d)requestAnimationFrame(()=>heading.scrollIntoView({block:'start'}));const feedback=document.createElement('p');feedback.setAttribute('aria-live','polite');const update=()=>feedback.textContent=record.last===undefined?'':(record.last===right?'Correct. ':'Incorrect. ')+why+' Missed attempts: '+(record.misses||0);const group=add('fieldset','',box);
+if(['practice','missed'].includes(mode)){add('h2',mode==='missed'?'Previously missed':'Practice by week');let count=0;const list=allQuestions();grouped(main,id=>idsFor(id).filter(i=>mode!=='missed'||progress[i]?.misses),(i,section)=>{const [,,q,choices,right,why]=list[i];const record=progress[i]||={};if(mode==='missed'&&!record.misses)return;count++;if(String(i)===d)section.open=true;const box=add('article','',section);add('small','Question '+(section.querySelectorAll('article').length),box);const heading=add('h3',q,box);heading.id='question-'+i;if(mode==='practice'&&String(i)===d)requestAnimationFrame(()=>heading.scrollIntoView({block:'start'}));const feedback=document.createElement('p');feedback.setAttribute('aria-live','polite');const update=()=>feedback.textContent=record.last===undefined?'':(record.last===right?'Correct. ':'Incorrect. ')+why+' Missed attempts: '+(record.misses||0);const group=add('fieldset','',box);
 group.setAttribute('aria-labelledby',heading.id);
 const check=document.createElement('button');
 check.textContent='Check answer';
@@ -100,5 +134,5 @@ if(mode!=='slides'){
   input.oninput=filterNotes;filterNotes();add('a','Browse original slide text').href='#slides';return;
 }
 add('h2','Original slide text');let input=add('input','');input.placeholder='Search slide text or titles';input.setAttribute('aria-label',input.placeholder);let result=add('section','');function search(){result.replaceChildren();let term=input.value.toLowerCase().trim();docs.forEach(([title,pages],d)=>{let group;pages.forEach((s,j)=>{if(!(title+s).toLowerCase().includes(term))return;if(!group){group=add('details','',result);group.open=!!term;add('summary',title,group)}reference(d,j+1,group,(j+1)+'. '+(s.trim().split('\n')[0].slice(0,85)||'Visual slide'))})});if(!result.childElementCount)add('p','No matching slides.',result)}input.oninput=search;search()}
-async function unlock(value){try{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);async function readNotes(file){const response=await fetch(file);if(!response.ok)throw Error('Missing notes');const packed=bytes(await response.text());let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));return JSON.parse(await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text())} [docs,guide]=await Promise.all([readNotes('notes.txt'),readNotes('guide.txt')]);sessionStorage.setItem('study-key',value);history.replaceState(null,'',location.pathname+(location.hash.startsWith('#key=')?'#practice':location.hash||'#practice'));render()}catch{render();add('p','Could not open the notes. Check the key and reload the page.')}}window.onhashchange=render;render();const key=location.hash.startsWith('#key=')?location.hash.slice(5):sessionStorage.getItem('study-key');if(key)unlock(key)
+async function unlock(value){try{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);async function readNotes(file){const response=await fetch(file);if(!response.ok)throw Error('Missing notes');const packed=bytes(await response.text());let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));return JSON.parse(await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text())} [docs,guide,bank]=await Promise.all([readNotes('notes.txt'),readNotes('guide.txt'),readNotes('study-bank.txt')]);sessionStorage.setItem('study-key',value);history.replaceState(null,'',location.pathname+(location.hash.startsWith('#key=')?'#practice':location.hash||'#practice'));render()}catch{render();add('p','Could not open the notes. Check the key and reload the page.')}}window.onhashchange=render;render();const key=location.hash.startsWith('#key=')?location.hash.slice(5):sessionStorage.getItem('study-key');if(key)unlock(key)
 </script></html>
