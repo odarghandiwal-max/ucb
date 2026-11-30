@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Strategy study portal</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#173932;font:17px/1.55 system-ui}header,main{max-width:850px;margin:auto;padding:24px}header{border-bottom:2px solid #a5813d}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(32px,6vw,56px);margin:.2em 0}a{color:#14604d}nav a{margin-right:16px}article,details{background:white;border:1px solid #d5d8cd;border-radius:8px;padding:16px;margin:10px 0}button,input,textarea{font:inherit;padding:8px;border:1px solid #93a399;border-radius:5px}button{cursor:pointer;background:#f4f8f4;display:block;margin:5px 0}summary{cursor:pointer}textarea,input{width:100%}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}details a{display:block}article{padding:clamp(16px,4vw,32px);margin:20px 0}article h3{line-height:1.4;margin:10px 0 20px}fieldset{border:0;padding:0;margin:0;min-width:0}.option{display:flex;align-items:center;gap:12px;border:1px solid #c3cec7;border-radius:8px;padding:10px 14px;margin:8px 0;cursor:pointer;position:relative}.option:hover{background:#f3f7f4}.option input{position:absolute;opacity:0;width:1px;height:1px}.circle{flex:0 0 34px;height:34px;border:1px solid #748f84;border-radius:50%;display:grid;place-items:center;font-weight:650}.option:has(:checked){background:#eaf3ec;border-color:#17644c}.option input:checked+.circle{background:#175b48;color:white}.option:has(:focus-visible){outline:3px solid #b17c20}.check{background:#173e34;color:white;padding:10px 20px;margin-top:16px}.check:disabled{background:#e5ebe6;color:#536459;cursor:default}textarea{display:block;margin-top:6px;min-height:84px}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{padding:6px 10px;margin:0;border-radius:6px}nav a[aria-current]{background:#173e34;color:white;text-decoration:none}select{font:inherit;padding:7px;border-radius:6px;color:#173e34;border:1px solid #82988c;background:white}summary{padding:5px}details article{margin:12px 0}details>article{background:#fbfcf9}input[type=range]{display:block;width:100%;accent-color:#175b48;height:36px;padding:0;margin:4px 0;cursor:pointer}.scale-ends{display:flex;justify-content:space-between;font-size:.85em;color:#50655c}</style><header>EWMBA 209 · Berkeley Haas<h1>Strategy study portal</h1><nav><a href="#notes">Course notes</a><a href="#practice">Practice</a><a href="#missed">Missed questions</a><a href="#definitions">Definitions</a><a href="#metrics">Metrics</a><a href="#focus">Focus</a></nav></header><main></main><script>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Strategy study portal</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#173932;font:17px/1.55 system-ui}header,main{max-width:850px;margin:auto;padding:24px}header{border-bottom:2px solid #a5813d}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(32px,6vw,56px);margin:.2em 0}a{color:#14604d}nav a{margin-right:16px}article,details{background:white;border:1px solid #d5d8cd;border-radius:8px;padding:16px;margin:10px 0}button,input,textarea{font:inherit;padding:8px;border:1px solid #93a399;border-radius:5px}button{cursor:pointer;background:#f4f8f4;display:block;margin:5px 0}summary{cursor:pointer}textarea,input{width:100%}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}details a{display:block}article{padding:clamp(16px,4vw,32px);margin:20px 0}article h3{line-height:1.4;margin:10px 0 20px}fieldset{border:0;padding:0;margin:0;min-width:0}.option{display:flex;align-items:center;gap:12px;border:1px solid #c3cec7;border-radius:8px;padding:10px 14px;margin:8px 0;cursor:pointer;position:relative}.option:hover{background:#f3f7f4}.option input{position:absolute;opacity:0;width:1px;height:1px}.circle{flex:0 0 34px;height:34px;border:1px solid #748f84;border-radius:50%;display:grid;place-items:center;font-weight:650}.option:has(:checked){background:#eaf3ec;border-color:#17644c}.option input:checked+.circle{background:#175b48;color:white}.option:has(:focus-visible){outline:3px solid #b17c20}.check{background:#173e34;color:white;padding:10px 20px;margin-top:16px}.check:disabled{background:#e5ebe6;color:#536459;cursor:default}textarea{display:block;margin-top:6px;min-height:84px}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{padding:6px 10px;margin:0;border-radius:6px}nav a[aria-current]{background:#173e34;color:white;text-decoration:none}select{font:inherit;padding:7px;border-radius:6px;color:#173e34;border:1px solid #82988c;background:white}summary{padding:5px}details article{margin:12px 0}details>article{background:#fbfcf9}input[type=range]{display:block;width:100%;accent-color:#175b48;height:36px;padding:0;margin:4px 0;cursor:pointer}.scale-ends{display:flex;justify-content:space-between;font-size:.85em;color:#50655c}</style><header>EWMBA 209 · Berkeley Haas<h1>Strategy study portal</h1><nav><a href="#guided">Guided Study</a><a href="#notes">Course notes</a><a href="#practice">Practice</a><a href="#missed">Missed questions</a><a href="#definitions">Definitions</a><a href="#metrics">Metrics</a><a href="#focus">Focus</a></nav></header><main></main><script>
 const main=document.querySelector('main');
 const add=(tag,text,parent=main)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
 let reasons,bank,guide,docs,progress=JSON.parse(localStorage.getItem('strategy-study-v1')||'{}');
@@ -11,8 +11,22 @@ const questions=[
 [8,20,'Which condition identifies a Nash equilibrium?','Combined profit is highest|Each firm chooses a best response to the other|Both choose the same action|Both earn equal profit',1,'Neither can gain by changing its action alone.'],
 [11,13,'An incumbent threatens a price war after entry, but accommodating entry would earn more. What could make fighting credible?','Repeat the threat|Announce a target price|Invest in capacity that makes fighting profitable after entry|Ask buyers to wait',2,'Capacity can change the incumbent’s incentives once entry occurs.']];
 const originalIds=['1b','2a','3a','4a','5a','6a'];
-function category(i){return i<6?originalIds[i]:bank.bank[i-6][0]}
-function allQuestions(){return questions.concat(bank.bank.map(([id,q,opts,right,why])=>[undefined,undefined,q,opts.join('|'),right,why]))}
+const variants={"11":["Fuel costs $X1 per gallon. An airline gets a fixed hedge payment of $X8 either way. What is the extra cost of buying one more gallon?","1,0,8,2","Compare bills one gallon apart with the same settlement.","The additional gallon must still be purchased.","This is the fixed payment.","This would buy two gallons."],"14":["A supplier pays $X3 to create $X4 of joint gains. The parties later split those gains equally. How much does the supplier personally gain after costs?","-1,1,2,4","Take half the joint gain, then deduct the full investment.","This is the joint net gain.","This is the gross supplier share.","This is the joint gain before splitting."],"1a":["A customer values a pass at $X4 and pays $X3. Serving one customer costs $X1. How much total value does the transaction create?","3,1,2,4","Subtract marginal cost from willingness to pay.","This is buyer surplus.","This is the seller’s margin.","This is willingness to pay before production cost."],"1b":["A new tier adds $X7 of margin, loses $X2 through trade-downs and costs $X1 to launch. What is the net gain?","4,5,7,6","Deduct both costs from new margin.","This ignores launch costs.","This ignores both deductions.","This ignores trade-downs."],"2a":["In a survey of X8 commuters, a 2% fare increase causes demand for an alternative to rise X2%. What is the cross-price elasticity?","1,-1,2,-2","Divide quantity change by price change.","Both changes are positive.","This is the raw quantity change.","This uses the raw quantity change with the wrong sign."],"2b":["A firm pays fixed rent of $X8 and $X1 in materials per unit. With spare capacity, what is the cost of one additional unit?","1,8,9,0","Identify the cost that changes with output.","Rent stays fixed.","This charges a whole period of rent to one unit.","The extra materials must be purchased."],"3a":["The group creates $X8 together and $X5 without C. What is C’s added value?","3,5,8,13","Compare total value with and without C.","This is what remains without C.","This is the full coalition value.","Adding the alternatives double-counts value."],"3b":["An outside option costs $X1 to build and raises your negotiated payoff by $X4. What is its net benefit?","3,4,1,5","Subtract the investment from the bargaining gain.","This ignores the investment.","This is the cost alone.","A cost reduces the gain."],"4a":["Moving brings X1 additional sales at a $6 margin before a rival copies you. The move costs $X2. What is your net gain?","4,6,2,8","Multiply added sales by margin and deduct moving cost.","This ignores moving cost.","This is the cost alone.","This adds the moving cost."],"4b":["Learning by doing reduces unit cost from $X5 to $X3. With price and volume fixed, by how much does margin rise per unit?","2,5,3,8","Compare the old unit cost with the new one.","This is the old cost.","This is the new cost.","Adding the costs does not measure the savings."],"5a":["With your rival’s choice fixed, three actions earn you $X2, $X5 and $X3. What payoff does your best response deliver?","5,2,3,10","Compare your own payoffs for this rival action.","The first action earns less than the second.","The third action earns less than the second.","You choose one action, so the payoffs cannot be added."],"5b":["Cheating gains $X3 now and costs $X4 next period only. With a discount factor of 0.5, what is the net gain?","1,-1,3,5","Discount the future loss before subtracting it.","This ignores discounting.","This ignores the future loss.","This adds a loss as though it were a gain."],"6a":["A buyer can gain $X5 by switching deals but must forfeit a $X2 deposit. What is the net gain from switching?","3,5,2,7","Compare the outside deal’s advantage with the penalty.","This ignores the penalty.","This is the penalty alone.","The penalty reduces the gain."],"6b":["Once the follower responds, low output earns $X2 and high output earns $X5. Simultaneous play earns $X4. What is the gain from optimal commitment?","1,3,5,2","Compare the best commitment payoff with simultaneous play.","This compares the two commitments.","This is a total payoff, not the gain over simultaneous play.","This is the low-output payoff."]};
+function generatedItem(i){return progress.generated?.[i-6-bank.bank.length]}
+function generateSimilar(i){
+ const id=category(i),root=generatedItem(i)?.root??i;
+ const items=progress.generated||=[];
+ const n=3+Math.floor(Math.random()*6)+6*items.filter(x=>x.id===id).length;
+ const [stem,multipliers,clue,...wrong]=variants[root]||variants[id];
+ const values=multipliers.split(',').map(v=>Number(v)*n);
+ const order=[0,1,2,3];
+ for(let j=3;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}
+ const q=stem.replace(/X(\d+)/g,(_,x)=>String(n*Number(x)));
+ items.push({id,root,q,opts:order.map(j=>String(values[j])),right:order.indexOf(0),why:clue+' This gives '+values[0]+'.',wrong:order.filter(j=>j!==0).map(j=>wrong[j-1]),hints:[q.slice(q.lastIndexOf('. ')+2),clue]});
+ save();location.hash='#practice/'+(allQuestions().length-1);
+}
+function category(i){return i<6?originalIds[i]:(bank.bank[i-6]?.[0]??generatedItem(i).id)}
+function allQuestions(){return questions.concat(bank.bank.map(([id,q,opts,right,why])=>[undefined,undefined,q,opts.join('|'),right,why]),(progress.generated||[]).map(x=>[undefined,undefined,x.q,x.opts.join('|'),x.right,x.why]))}
 function sections(){return guide.filter(n=>/^\d[ab]$/.test(n.id))}
 function idsFor(id){return allQuestions().map((_,i)=>i).filter(i=>category(i)===id)}
 function stats(ids){
@@ -63,6 +77,89 @@ function metrics(){
 }
 function topicLink(i,parent){const id=category(i);const n=guide.find(item=>item.id===id);add('a','Review notes · '+n.title,parent).href='#note/'+id}
 function reference(d,p,parent,label){add('a',label||docs[d][0]+' · slide '+p,parent).href='#slide/'+d+'/'+p}
+const hints=[["What happened to the firm's old sales when it launched a cheaper plan?","Trace where the basic plan's customer came from."],["How strongly does demand for B react to a change in A's price?","Write the percentage quantity change above the percentage price change."],["How much value disappears when B leaves?","Compare what the entire group can produce with and without B."],["Which customers live closer to the left shop?","Mark the point halfway between the two shops on a line from zero to one."],["What would make both firms willing to stick with their choices?","Hold one firm's action fixed and ask whether the other could improve by switching."],["What would make the incumbent actually want to fight after entry?","Consider which choice changes its future payoff from fighting."],["Who gets the extra dollars after the price rises?","Write buyer surplus and unit margin at both prices, then add them."],["Which price gives the seller the largest total profit?","At each price, count the buyers and multiply by the margin per watch."],["Which watch gives this buyer more value after paying its price?","For each watch, subtract price from willingness to pay. Compare both results with zero."],["How sensitive is bus ridership to the train fare?","Put the change in bus trips on top and the change in train fare below."],["Who is in a strong negotiating position when specialists are scarce?","Identify what the hospital needs to buy and who provides it."],["If the airline uses one more gallon, how much extra cash does it spend?","Compare the bill for 100 gallons with the bill for 101. Subtract the same hedge payment from both."],["What does the change in venture value tell you about B?","Subtract the value A and C can create alone from the three-firm value."],["How much business does the retailer really lose when one product disappears?","Start with the lost contribution and subtract what shoppers generate on replacement products."],["If you are the supplier paying the entire investment cost, is your share enough to cover it?","Find half of $60, subtract the $40 you pay, and compare with earning zero if you decline."],["Where does a customer switch from preferring A to preferring B?","Average the two locations. Measure the interval from zero to that midpoint."],["Is one period of extra sales enough to pay for the move?","Multiply extra units by margin, then deduct the one-time cost."],["Which houses will the algorithm actually end up buying?","Think about whether owners accept estimates that are too high and too low equally often."],["At which pair of opening times would neither shop want to switch alone?","Test each retailer’s incentive while keeping its rival's time fixed."],["How much must a firm care about future profits to resist cheating now?","Set the immediate gain equal to the discounted stream of future losses: 25δ/(1−δ)."],["When the generic changes price, which direction does the brand want to move?","Draw an arrow for each firm's price change. Compare the directions."],["Would the buyer gain by walking away after paying the penalty?","Compare the better house’s net benefit with the deposit the buyer forfeits."],["What quantity pays Riverbend the most once Summit responds?","Match each quantity with its resulting profit, then locate the largest profit."],["Why might a shopper buy today if earlier buyers get refunds following a discount?","Think about what a future discount would cost the seller on past sales."],["How much value does this sale create for the buyer and seller together?","Start with what the bag is worth to the buyer and subtract the resources used to make it."],["Does launching the new tier raise overall profit after trade-downs and launch costs?","List new margin, lost margin and the fixed cost with their signs."],["How does the demand for filters respond when coffee gets more expensive?","Divide the signed quantity change by the signed price change. Interpret the sign."],["Who can negotiate better terms because the bakery needs specialized repairs?","Identify the scarce input and who controls access to it."],["Can A and B do better together by leaving the proposed deal?","Add their two proposed shares and compare that sum with their joint alternative."],["What makes the parts maker vulnerable once it has bought the tool?","Ask who else can use the tool and when the customer can bargain over the price."],["What fraction of customers lives on the right shop’s side of the boundary?","Find the midpoint first. Measure from that point to 1."],["Why might people stay on a chat service even after a rival copies its features?","Think about whom a user can reach on each platform."],["Can the proposed outcome hold if one firm would gain by switching?","Check the no-profitable-deviation condition for each firm separately."],["Is the immediate benefit of cheating larger than the future cost measured today?","Multiply next period's loss by the discount factor before comparing it with today's gain."],["Would the incumbent really follow through on the threat once the rival enters?","Compare its profit from fighting with its profit from accommodating entry."],["How much does the ability to commit improve the leader's payoff?","Pick the better commitment payoff first, then compare it with simultaneous play."]];
+function studyCard(i,section,mode,d,list){const [,,q,choices,right,why]=list[i];const record=progress[i]||={};if(String(i)===d)section.open=true;const box=add('article','',section);if(mode!=='guided')add('small','Question '+(section.querySelectorAll('article').length),box);const heading=add('h3',q,box);heading.id='question-'+i;if(mode==='practice'&&String(i)===d)requestAnimationFrame(()=>heading.scrollIntoView({block:'start'}));const guided=mode==='guided',session=progress.session;
+const result=guided?session.results[session.pos]:record;
+for(const [index,title] of ['What is this asking?','How do I start?'].entries()){
+ const detail=add('details','',box);add('summary',title,detail);add('p',(hints[i]||generatedItem(i).hints)[index],detail);
+}
+const feedback=document.createElement('section');
+feedback.setAttribute('aria-live','polite');
+function update(){
+  feedback.replaceChildren();
+  if(result?.last===undefined)return;
+  const letters='ABCD';
+  add('strong',(result.last===right?'Correct. ':'Incorrect. ')+'You chose '+letters[result.last]+'. Correct answer: '+letters[right]+'.',feedback);
+  let wrongIndex=0;
+  choices.split('|').forEach((choice,j)=>{
+    const line=add('p','',feedback);
+    add('strong',letters[j]+'. '+(j===right?'Correct':'Incorrect')+' — ',line);
+    line.append(j===right?why:(reasons[i]||generatedItem(i).wrong)[wrongIndex++]);
+  });
+  add('small','Missed attempts: '+(record.misses||0),feedback);
+}
+const group=add('fieldset','',box);
+group.setAttribute('aria-labelledby',heading.id);
+const check=document.createElement('button');
+check.textContent='Check answer';
+check.className='check';
+check.disabled=true;
+let picked=result?.last;
+const guessLabel=document.createElement('label'),guess=add('input','',guessLabel);
+guess.type='checkbox';guess.style.width='auto';guess.checked=!!result?.guessed;guess.disabled=guided&&!!result;
+guessLabel.append(' I guessed');
+choices.split('|').forEach((choice,j)=>{
+  const row=add('label','',group);
+  row.className='option';
+  const radio=add('input','',row);
+  radio.type='radio';
+  radio.name='answer-'+i;
+  radio.checked=j===picked;radio.disabled=guided&&!!result;
+  add('span',String.fromCharCode(65+j),row).className='circle';
+  add('span',choice,row);
+  radio.onchange=()=>{picked=j;check.disabled=false;feedback.textContent=''};
+});
+check.onclick=()=>{
+  record.last=picked;
+  record.guessed=guess.checked;
+  if(guided)session.results[session.pos]={last:picked,guessed:guess.checked,correct:picked===right};
+  record.attempts=(record.attempts||0)+1;
+  if(picked!==right)record.trackedWrong=(record.trackedWrong||0)+1;
+  if(picked!==right)record.misses=(record.misses||0)+1;
+  save();
+  if(guided){render();return}
+  check.disabled=true;
+  update();
+};
+box.append(guessLabel,check,feedback);update();topicLink(i,box);const label=add('p','',box),work=add('textarea','',add('label','Show your work',label));work.value=guided?(session.work[i]||''):(record.work||'');work.oninput=()=>{record.work=work.value;if(guided)session.work[i]=work.value;save()};add('button','Add more questions like this',box).onclick=()=>generateSimilar(i)}
+function startSession(){
+ const list=allQuestions(), pool=list.map((_,i)=>i), selected=[];
+ const priorities=new Map(sections().map(n=>{
+   const weak=idsFor(n.id).filter(i=>progress[i]?.guessed||(progress[i]?.last!==undefined&&progress[i].last!==list[i][4])).length;
+   const unclear=bank.defs.some(([id,t])=>id===n.id&&confidence(t)>0&&confidence(t)<=30);
+   return [n.id,(weak?4:0)+(unclear?3:0)];
+ }));
+ while(selected.length<5&&pool.length){
+   const score=i=>{
+    const id=category(i),used=selected.filter(j=>category(j)===id).length;
+    return priorities.get(id)-used*5+(progress[i]?.last===undefined?2:0)-(progress.session?.ids.includes(i)?1:0)+Math.random();
+   };
+   const ranked=pool.map(i=>[i,score(i)]).sort((a,b)=>b[1]-a[1]);
+   const next=ranked[0][0];selected.push(next);pool.splice(pool.indexOf(next),1);
+ }
+ progress.session={ids:selected,pos:0,results:[],work:{}};save();render()
+}
+function guidedStudy(){
+ add('h2','Guided study');const session=progress.session;
+ if(!session||session.pos>=session.ids.length){
+   if(session)add('p','Session complete · '+session.results.filter(x=>x.correct).length+' of '+session.ids.length+' correct · '+session.results.filter(x=>x.guessed).length+' guessed');
+   add('p','Five questions selected from your missed answers, guesses and low-confidence topics.');add('button','Study next').onclick=startSession;return
+ }
+ const i=session.ids[session.pos];
+ add('p','Question '+(session.pos+1)+' of '+session.ids.length+' · Week '+category(i)[0]);
+ studyCard(i,main,'guided',null,allQuestions());
+ if(session.results[session.pos])add('button',session.pos===session.ids.length-1?'Finish session':'Next question').onclick=()=>{session.pos++;save();render();window.scrollTo(0,0)}
+}
 function render(){main.replaceChildren();if(!docs){add('h2','Unlock course notes');const input=add('input','');input.placeholder='Enter your study key';input.setAttribute('aria-label','Study key');add('button','Unlock').onclick=()=>unlock(input.value.trim());return}
 let [mode,d,p]=location.hash.slice(1).split('/');document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(mode==='slide'?'notes':mode))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(mode==='slide'&&docs[d]?.[1]?.[p-1]!==undefined){add('h2',docs[d][0]+' · slide '+p);add('pre',docs[d][1][p-1].trim()||'Visual slide without extracted text.');return}
 if(mode==='definitions'){definitions();return}if(mode==='metrics'){metrics();return}if(mode==='focus'){
@@ -83,49 +180,13 @@ if(mode==='definitions'){definitions();return}if(mode==='metrics'){metrics();ret
   }
   return;
 }
-if(['practice','missed'].includes(mode)){add('h2',mode==='missed'?'Previously missed':'Practice by week');let count=0;const list=allQuestions();grouped(main,id=>idsFor(id).filter(i=>mode!=='missed'||progress[i]?.misses),(i,section)=>{const [,,q,choices,right,why]=list[i];const record=progress[i]||={};if(mode==='missed'&&!record.misses)return;count++;if(String(i)===d)section.open=true;const box=add('article','',section);add('small','Question '+(section.querySelectorAll('article').length),box);const heading=add('h3',q,box);heading.id='question-'+i;if(mode==='practice'&&String(i)===d)requestAnimationFrame(()=>heading.scrollIntoView({block:'start'}));const feedback=document.createElement('section');
-feedback.setAttribute('aria-live','polite');
-function update(){
-  feedback.replaceChildren();
-  if(record.last===undefined)return;
-  const letters='ABCD';
-  add('strong',(record.last===right?'Correct. ':'Incorrect. ')+'You chose '+letters[record.last]+'. Correct answer: '+letters[right]+'.',feedback);
-  let wrongIndex=0;
-  choices.split('|').forEach((choice,j)=>{
-    const line=add('p','',feedback);
-    add('strong',letters[j]+'. '+(j===right?'Correct':'Incorrect')+' — ',line);
-    line.append(j===right?why:reasons[i][wrongIndex++]);
-  });
-  add('small','Missed attempts: '+(record.misses||0),feedback);
+if(mode==='guided'){guidedStudy();return}
+if(['practice','missed'].includes(mode)){
+ add('h2',mode==='missed'?'Previously missed':'Practice by week');
+ const list=allQuestions();let count=0;
+ grouped(main,id=>idsFor(id).filter(i=>mode!=='missed'||progress[i]?.misses),(i,section)=>{count++;studyCard(i,section,mode,d,list)});
+ if(!count)add('p','Questions you miss in practice will appear here.');return
 }
-const group=add('fieldset','',box);
-group.setAttribute('aria-labelledby',heading.id);
-const check=document.createElement('button');
-check.textContent='Check answer';
-check.className='check';
-check.disabled=true;
-let picked=record.last;
-choices.split('|').forEach((choice,j)=>{
-  const row=add('label','',group);
-  row.className='option';
-  const radio=add('input','',row);
-  radio.type='radio';
-  radio.name='answer-'+i;
-  radio.checked=j===picked;
-  add('span',String.fromCharCode(65+j),row).className='circle';
-  add('span',choice,row);
-  radio.onchange=()=>{picked=j;check.disabled=false;feedback.textContent=''};
-});
-check.onclick=()=>{
-  record.last=picked;
-  record.attempts=(record.attempts||0)+1;
-  if(picked!==right)record.trackedWrong=(record.trackedWrong||0)+1;
-  if(picked!==right)record.misses=(record.misses||0)+1;
-  save();
-  check.disabled=true;
-  update();
-};
-box.append(check,feedback);update();topicLink(i,box);const label=add('p','',box),work=add('textarea','',add('label','Show your work',label));work.value=record.work||'';work.oninput=()=>{record.work=work.value;save()}});if(!count)add('p','Questions you miss in practice will appear here.');return}
 if(mode==='note'&&guide.some(n=>n.id===d)){
   const n=guide.find(n=>n.id===d);
   add('a','← All course notes').href='#notes';
@@ -162,5 +223,5 @@ if(mode!=='slides'){
   input.oninput=filterNotes;filterNotes();add('a','Browse original slide text').href='#slides';return;
 }
 add('h2','Original slide text');let input=add('input','');input.placeholder='Search slide text or titles';input.setAttribute('aria-label',input.placeholder);let result=add('section','');function search(){result.replaceChildren();let term=input.value.toLowerCase().trim();docs.forEach(([title,pages],d)=>{let group;pages.forEach((s,j)=>{if(!(title+s).toLowerCase().includes(term))return;if(!group){group=add('details','',result);group.open=!!term;add('summary',title,group)}reference(d,j+1,group,(j+1)+'. '+(s.trim().split('\n')[0].slice(0,85)||'Visual slide'))})});if(!result.childElementCount)add('p','No matching slides.',result)}input.oninput=search;search()}
-async function unlock(value){try{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);async function readNotes(file){const response=await fetch(file);if(!response.ok)throw Error('Missing notes');const packed=bytes(await response.text());let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));return JSON.parse(await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text())} [docs,guide,bank,reasons]=await Promise.all([readNotes('notes.txt'),readNotes('guide.txt'),readNotes('study-bank.txt'),readNotes('feedback.txt')]);sessionStorage.setItem('study-key',value);history.replaceState(null,'',location.pathname+(location.hash.startsWith('#key=')?'#practice':location.hash||'#practice'));render()}catch{render();add('p','Could not open the notes. Check the key and reload the page.')}}window.onhashchange=render;render();const key=location.hash.startsWith('#key=')?location.hash.slice(5):sessionStorage.getItem('study-key');if(key)unlock(key)
+async function unlock(value){try{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);async function readNotes(file){const response=await fetch(file);if(!response.ok)throw Error('Missing notes');const packed=bytes(await response.text());let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));return JSON.parse(await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text())} [docs,guide,bank,reasons]=await Promise.all([readNotes('notes.txt'),readNotes('guide.txt'),readNotes('study-bank.txt'),readNotes('feedback.txt')]);sessionStorage.setItem('study-key',value);history.replaceState(null,'',location.pathname+(location.hash.startsWith('#key=')?'#guided':location.hash||'#guided'));render()}catch{render();add('p','Could not open the notes. Check the key and reload the page.')}}window.onhashchange=render;render();const key=location.hash.startsWith('#key=')?location.hash.slice(5):sessionStorage.getItem('study-key');if(key)unlock(key)
 </script></html>
