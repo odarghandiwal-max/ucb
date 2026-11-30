@@ -68,9 +68,51 @@ function definitions(){
  });if(!results.children.length)add('p','No terms in this group.',results)}
  filter.onchange=show;show();
 }
+function roundRecords(){
+ return Object.fromEntries(Object.entries(progress).filter(([id,r])=>/^\d+$/.test(id)&&(r.last!==undefined||r.work||r.attempts||r.misses)));
+}
+function archiveRound(){
+ const records=roundRecords();
+ if(Object.keys(records).length)(progress.rounds||=[]).push({date:new Date().toISOString(),records});
+ for(const id of Object.keys(progress))if(/^\d+$/.test(id))delete progress[id];
+ delete progress.positions;delete progress.session;
+ progress.roundHistoryEnabled=true;
+ save();
+}
+function scored(answer,right){return answer.last===right&&!answer.guessed}
+function roundHistory(){
+ const list=allQuestions(),rounds=progress.rounds||[];
+ add('h3','Round history');
+ add('p','Each question counts once per round using its latest answer. Guesses and IDK count as wrong. A round with fewer questions covers less material.');
+ let previous;
+ [...rounds,{records:roundRecords()}].forEach(({date,records},index)=>{
+   const entries=Object.entries(records).filter(([i,r])=>list[i]&&r.last!==undefined);
+   const count=entries.filter(([i,r])=>scored(r,list[i][4])).length;
+   const rate=entries.length?100*count/entries.length:null;
+   const card=add('details','');
+   const title='Round '+(index+1)+(date?' · '+new Date(date).toLocaleDateString():' · Current');
+   add('summary',title+' · '+(rate===null?'No answers yet':count+'/'+entries.length+' correct ('+Math.round(rate)+'%)'),card);
+   if(previous&&rate!==null){
+    const shared=entries.filter(([i])=>previous[i]?.last!==undefined);
+    if(shared.length){const change=shared.reduce((sum,[i,r])=>sum+Number(scored(r,list[i][4]))-Number(scored(previous[i],list[i][4])),0);
+    add('p','Compared with the previous round on '+shared.length+' of the same questions: '+(change>0?'+':'')+Math.round(100*change/shared.length)+' percentage points.',card)}
+   }
+   for(const [i,r] of entries){
+    const [,,q,,right]=list[i],item=add('details','',card);
+    add('summary',(scored(r,right)?'Correct':'Wrong')+' · '+q,item);
+    function show(a){add('p','Selected '+(a.last===IDK?'IDK':'ABCD'[a.last])+(a.guessed?' · I guessed':'')+' · Correct answer '+ 'ABCD'[right],item)}
+    if(r.history?.length)r.history.forEach(show);else show(r);
+    if(r.work)add('pre',r.work,item);
+   }
+   previous=records;
+ });
+ const reset=add('button','Save round and start again');
+ reset.disabled=!Object.values(roundRecords()).some(r=>r.last!==undefined);
+ reset.onclick=()=>{archiveRound();location.hash='#practice'};
+}
 function metrics(){
  add('h2','Study metrics');const total=stats(allQuestions().map((_,i)=>i)),values=bank.defs.map(d=>confidence(d[1])).filter(Boolean);
- const box=add('article','');add('h3','Practice',box);add('p',total.answered+' of '+allQuestions().length+' questions answered · '+total.missed+' distinct questions missed',box);
+ roundHistory();const box=add('article','');add('h3','Current round practice',box);add('p',total.answered+' of '+allQuestions().length+' questions answered · '+total.missed+' distinct questions missed',box);
  add('p',total.attempts?Math.round(100*(total.attempts-total.wrong)/total.attempts)+'% accuracy · '+(total.attempts-total.wrong)+' correct of '+total.attempts+' tracked attempts':'Accuracy appears after your first tracked attempt.',box);
  add('h3','Definitions',box);add('p',values.length+' of '+bank.defs.length+' terms rated'+(values.length?' · '+Math.round(values.reduce((a,b)=>a+b,0)/values.length)+'% average self-rated understanding':''),box);
  for(let w=1;w<=6;w++){const box=add('article','');add('h3','Week '+w,box);sections().filter(n=>+n.id[0]===w).forEach(n=>{const ids=idsFor(n.id),s=stats(ids);add('strong',n.title,box);add('p',s.answered+'/'+ids.length+' answered · '+(s.attempts?s.wrong+' missed attempts out of '+s.attempts:'No tracked attempts'),box)})}
@@ -92,7 +134,7 @@ function update(){
   feedback.replaceChildren();
   if(result?.last===undefined)return;
   fold.open=false;
-  const status=result.last===IDK?'IDK · Saved for review':(result.last===right?'Correct':'Incorrect')+' · You chose '+'ABCD'[result.last];
+  const status=result.last===IDK?'IDK · Saved for review':result.guessed?'Wrong · Guessed '+ 'ABCD'[result.last]:(result.last===right?'Correct':'Incorrect')+' · You chose '+'ABCD'[result.last];
   summary.textContent=status+' · Answer '+ 'ABCD'[right]+' · '+q;
   const letters='ABCD';
   add('strong',status+'. Correct answer: '+letters[right]+'.',feedback);
@@ -129,10 +171,11 @@ guessLabel.append(' I guessed');
 check.onclick=()=>{
   record.last=picked;
   record.guessed=guess.checked;
-  if(guided)session.results[session.pos]={last:picked,guessed:guess.checked,correct:picked===right};
+  (record.history||=[]).push({last:picked,guessed:guess.checked,at:new Date().toISOString()});
+  if(guided)session.results[session.pos]={last:picked,guessed:guess.checked,correct:picked===right&&!guess.checked};
   record.attempts=(record.attempts||0)+1;
-  if(picked!==right)record.trackedWrong=(record.trackedWrong||0)+1;
-  if(picked!==right)record.misses=(record.misses||0)+1;
+  if(picked!==right||guess.checked)record.trackedWrong=(record.trackedWrong||0)+1;
+  if(picked!==right||guess.checked)record.misses=(record.misses||0)+1;
   save();
   if(guided){render();return}
   check.disabled=true;
@@ -252,5 +295,5 @@ if(mode!=='slides'){
   input.oninput=filterNotes;filterNotes();add('a','Browse original slide text').href='#slides';return;
 }
 add('h2','Original slide text');let input=add('input','');input.placeholder='Search slide text or titles';input.setAttribute('aria-label',input.placeholder);let result=add('section','');function search(){result.replaceChildren();let term=input.value.toLowerCase().trim();docs.forEach(([title,pages],d)=>{let group;pages.forEach((s,j)=>{if(!(title+s).toLowerCase().includes(term))return;if(!group){group=add('details','',result);group.open=!!term;add('summary',title,group)}reference(d,j+1,group,(j+1)+'. '+(s.trim().split('\n')[0].slice(0,85)||'Visual slide'))})});if(!result.childElementCount)add('p','No matching slides.',result)}input.oninput=search;search()}
-async function unlock(value){try{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);async function readNotes(file){const response=await fetch(file);if(!response.ok)throw Error('Missing notes');const packed=bytes(await response.text());let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));return JSON.parse(await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text())} [docs,guide,bank,reasons]=await Promise.all([readNotes('notes.txt'),readNotes('guide.txt'),readNotes('study-bank.txt'),readNotes('feedback.txt')]);sessionStorage.setItem('study-key',value);history.replaceState(null,'',location.pathname+(location.hash.startsWith('#key=')?'#guided':location.hash||'#guided'));render()}catch{render();add('p','Could not open the notes. Check the key and reload the page.')}}window.onhashchange=render;render();const key=location.hash.startsWith('#key=')?location.hash.slice(5):sessionStorage.getItem('study-key');if(key)unlock(key)
+async function unlock(value){try{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);async function readNotes(file){const response=await fetch(file);if(!response.ok)throw Error('Missing notes');const packed=bytes(await response.text());let clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));return JSON.parse(await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text())} [docs,guide,bank,reasons]=await Promise.all([readNotes('notes.txt'),readNotes('guide.txt'),readNotes('study-bank.txt'),readNotes('feedback.txt')]);if(!progress.roundHistoryEnabled)archiveRound();sessionStorage.setItem('study-key',value);history.replaceState(null,'',location.pathname+(location.hash.startsWith('#key=')?'#guided':location.hash||'#guided'));render()}catch{render();add('p','Could not open the notes. Check the key and reload the page.')}}window.onhashchange=render;render();const key=location.hash.startsWith('#key=')?location.hash.slice(5):sessionStorage.getItem('study-key');if(key)unlock(key)
 </script></html>
