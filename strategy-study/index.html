@@ -80,16 +80,16 @@ function archiveRound(){
  save();
 }
 function scored(answer,right){return answer.last===right&&!answer.guessed}
-function roundHistory(){
+function roundHistory(parent=main){
  const list=allQuestions(),rounds=progress.rounds||[];
- add('h3','Round history');
- add('p','Each question counts once per round using its latest answer. Guesses and IDK count as wrong. A round with fewer questions covers less material.');
+ add('h3','Round history',parent);
+ add('p','Each question counts once per round using its latest answer. Guesses and IDK count as wrong. A round with fewer questions covers less material.',parent);
  let previous;
  [...rounds,{records:roundRecords()}].forEach(({date,records},index)=>{
    const entries=Object.entries(records).filter(([i,r])=>list[i]&&r.last!==undefined);
    const count=entries.filter(([i,r])=>scored(r,list[i][4])).length;
    const rate=entries.length?100*count/entries.length:null;
-   const card=add('details','');
+   const card=add('details','',parent);
    const title='Round '+(index+1)+(date?' · '+new Date(date).toLocaleDateString():' · Current');
    add('summary',title+' · '+(rate===null?'No answers yet':count+'/'+entries.length+' correct ('+Math.round(rate)+'%)'),card);
    if(previous&&rate!==null){
@@ -106,9 +106,9 @@ function roundHistory(){
    }
    previous=records;
  });
- const reset=add('button','Save round and start again');
+ const reset=add('button','Save round and start again',parent);
  reset.disabled=!Object.values(roundRecords()).some(r=>r.last!==undefined);
- reset.onclick=()=>{archiveRound();location.hash='#practice'};
+ reset.onclick=()=>{archiveRound();if(location.hash==='#practice')render();else location.hash='#practice'};
 }
 function metrics(){
  add('h2','Study metrics');const total=stats(allQuestions().map((_,i)=>i)),values=bank.defs.map(d=>confidence(d[1])).filter(Boolean);
@@ -180,6 +180,7 @@ check.onclick=()=>{
   if(guided){render();return}
   check.disabled=true;
   update();
+  const history=document.getElementById("practice-history");if(history){const summary=history.firstElementChild;history.replaceChildren(summary);roundHistory(history)}
 };
 box.append(guessLabel,check,feedback);update();topicLink(i,box);const label=add('p','',box),work=add('textarea','',add('label','Show your work',label));work.value=guided?(session.work[i]||''):(record.work||'');work.oninput=()=>{record.work=work.value;if(guided)session.work[i]=work.value;save()};add('button','Add more questions like this',box).onclick=()=>generateSimilar(i)}
 function startSession(){
@@ -234,6 +235,28 @@ if(mode==='guided'){guidedStudy();return}
 if(['practice','missed'].includes(mode)){
  add('h2',mode==='missed'?'Previously missed':'Practice by week');
  const list=allQuestions();
+ if(mode==='missed'){
+   let total=0;
+   for(const topic of sections()){
+     const ids=idsFor(topic.id).filter(i=>[...(progress.rounds||[]).map(round=>round.records[i]),progress[i]].some(r=>r&&(r.misses>0||r.guessed||(r.last!==undefined&&r.last!==list[i][4]))));
+     if(!ids.length)continue;
+     add('h3','Week '+topic.id[0]+' · '+topic.title);
+     for(const i of ids){
+       const row=add('details','');add('summary',list[i][2],row);
+       for(const [idx,records] of [...(progress.rounds||[]).map(round=>round.records),progress].entries()){
+         const r=records[i];if(r?.last===undefined&&!r?.misses)continue;
+         const answer=r.last===IDK?'IDK':('ABCD'[r.last]||'unrecorded');
+         add('p','Round '+(idx+1)+' · Last answer '+answer+(r.guessed?' (guessed)':'')+' · Correct answer '+ 'ABCD'[list[i][4]]+' · Recorded misses: '+(r.misses||0),row);
+       }
+       add('a','Open in Practice',row).href='#practice/'+i;
+       total++;
+     }
+   }
+   if(!total)add('p','Questions you miss or guess will appear here.');
+   return;
+ }
+ const history=add('details','');history.id='practice-history';
+ add('summary','Round '+((progress.rounds||[]).length+1)+' · Progress and reset',history);roundHistory(history);
  const order=sections().flatMap(n=>idsFor(n.id)).filter(i=>mode==='practice'||progress[i]?.misses);
  if(!order.length){add('p','Questions you miss in practice will appear here.');return}
  const target=d===undefined?progress.positions?.[mode]:Number(d);
